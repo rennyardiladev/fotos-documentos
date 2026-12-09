@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Foto para documentos: cédula, pasaporte y visa</title>
+<meta name="description" content="Recorta y ajusta tu foto al tamaño oficial de la cédula, el pasaporte y la visa. También comprime imágenes y convierte HEIC a JPG. Todo en tu teléfono, sin subir nada a internet.">
+<meta name="theme-color" content="#0f172a">
+<meta property="og:title" content="Foto lista para cédula, pasaporte y visa">
+<meta property="og:description" content="Toma la foto con el celular, ajústala al tamaño exacto y descárgala. Comprime imágenes y pasa HEIC a JPG. Todo se procesa en tu dispositivo.">
+<meta property="og:type" content="website">
+
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Ccircle cx='50' cy='40' r='16' fill='%23f8fafc'/%3E%3Cpath d='M20 92c0-17 13-30 30-30s30 13 30 30z' fill='%23f8fafc'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0f172a;
+  --ink-2:#334155;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --line-2:#cbd5e1;
+  --bg:#f1f5f9;
+  --card:#ffffff;
+  --blue:#1d4ed8;
+  --blue-600:#2563eb;
+  --blue-50:#eff6ff;
+  --green:#15803d;
+  --green-bg:#ecfdf5;
+  --amber:#b45309;
+  --amber-bg:#fffbeb;
+  --red:#b91c1c;
+  --red-bg:#fef2f2;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(15,23,42,.06), 0 8px 24px rgba(15,23,42,.06);
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.45;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.app{
+  max-width:560px;
+  margin:0 auto;
+  padding:20px 16px 40px;
+}
+
+/* ---------- hero ---------- */
+.hero{display:flex;gap:12px;align-items:flex-start;margin:4px 0 18px}
+.hero-mark{flex:0 0 auto;margin-top:2px}
+.hero h1{font-size:1.42rem;line-height:1.2;margin:0 0 6px;letter-spacing:-.02em}
+.hero-sub{margin:0;color:var(--muted);font-size:.94rem}
+
+/* ---------- tabs ---------- */
+.tabs{
+  display:flex;gap:4px;background:#e2e8f0;padding:4px;border-radius:14px;margin-bottom:16px;
+}
+.tab{
+  flex:1;border:0;background:transparent;padding:10px 6px;border-radius:10px;
+  font-size:.88rem;font-weight:600;color:var(--ink-2);cursor:pointer;font-family:inherit;
+}
+.tab.is-active{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.12)}
+
+/* ---------- cards ---------- */
+.panel{display:none}
+.panel.is-active{display:block}
+.card{
+  background:var(--card);border-radius:var(--radius);padding:16px;
+  box-shadow:var(--shadow);margin-bottom:14px;
+}
+.card-label{
+  font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:12px;
+}
+
+/* ---------- chips ---------- */
+.chips{display:grid;grid-template-columns:1fr;gap:8px}
+.chip{
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;
+  text-align:left;cursor:pointer;font-family:inherit;
+}
+.chip.is-active{border-color:var(--blue-600);background:var(--blue-50)}
+.chip-title{font-weight:700;font-size:.98rem;color:var(--ink)}
+.chip-meta{font-size:.82rem;color:var(--muted)}
+
+.req{
+  margin-top:14px;padding-top:14px;border-top:1px solid var(--line);
+  font-size:.88rem;color:var(--ink-2);
+}
+.req ul{margin:8px 0 0;padding-left:18px}
+.req li{margin:3px 0}
+.req strong{color:var(--ink)}
+
+/* ---------- buttons ---------- */
+.btn{
+  font-family:inherit;font-size:.95rem;font-weight:600;border-radius:12px;
+  border:1.5px solid transparent;padding:11px 16px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  text-decoration:none;line-height:1.2;
+}
+.btn-lg{padding:14px 18px;font-size:1rem}
+.btn-block{width:100%;margin-top:10px}
+.btn-primary{background:var(--blue-600);color:#fff}
+.btn-primary:active{background:var(--blue)}
+.btn-ghost{background:#fff;border-color:var(--line-2);color:var(--ink)}
+.btn-mini{padding:8px 12px;font-size:.84rem;border-radius:10px;background:#fff;border-color:var(--line-2);color:var(--ink-2)}
+.btn[disabled]{opacity:.55;cursor:default}
+.link-btn{
+  display:block;margin-top:14px;background:none;border:0;padding:0;font-family:inherit;
+  color:var(--blue-600);font-size:.9rem;font-weight:600;cursor:pointer;text-align:left;
+  text-decoration:underline;text-underline-offset:2px;
+}
+.ico{font-size:1.05em;line-height:1}
+
+.capture-row{display:grid;grid-template-columns:1fr;gap:10px}
+.hint{font-size:.86rem;color:var(--muted);margin:12px 0 0}
+
+/* ---------- QR ---------- */
+.qr-box{
+  display:flex;gap:14px;align-items:flex-start;margin-top:14px;padding:14px;
+  background:#f8fafc;border:1px solid var(--line);border-radius:12px;
+}
+.qr-frame{background:#fff;border-radius:10px;padding:6px;border:1px solid var(--line);flex:0 0 auto}
+.qr-frame img{display:block;width:132px;height:132px}
+.qr-copy{font-size:.85rem;color:var(--ink-2)}
+.qr-copy p{margin:6px 0 0}
+.qr-status{font-weight:600;color:var(--blue-600)}
+
+/* ---------- editor ---------- */
+.stage-wrap{display:flex;justify-content:center;background:#0f172a;border-radius:12px;padding:10px}
+.stage{position:relative;width:100%;max-width:340px;touch-action:none;overflow:hidden;border-radius:6px}
+.stage canvas{display:block;width:100%;height:100%}
+.guide{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage-tools{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.zoom{display:flex;align-items:center;gap:8px;flex:1 1 140px;font-size:.84rem;color:var(--muted);font-weight:600}
+.zoom input{flex:1;accent-color:var(--blue-600)}
+
+/* ---------- result ---------- */
+.result-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.result-preview{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;justify-content:center}
+.result-preview img{max-width:100%;max-height:320px;border-radius:4px;display:block}
+.result-dims{font-weight:700;font-size:.95rem;margin-bottom:8px}
+.checks{list-style:none;margin:0 0 6px;padding:0;font-size:.87rem}
+.checks li{display:flex;gap:8px;padding:7px 10px;border-radius:9px;margin-bottom:6px;align-items:flex-start}
+.checks .ok{background:var(--green-bg);color:var(--green)}
+.checks .warn{background:var(--amber-bg);color:var(--amber)}
+.checks .bad{background:var(--red-bg);color:var(--red)}
+.checks .mark{font-weight:800;flex:0 0 auto}
+.checks .txt{color:var(--ink-2)}
+.checks strong{color:inherit}
+
+/* ---------- comprimir ---------- */
+.field{margin:14px 0}
+.field label{display:block;font-size:.86rem;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+.field input[type=range]{width:100%;accent-color:var(--blue-600)}
+.input-suffix{display:flex;align-items:center;gap:8px}
+.input-suffix input{
+  width:110px;padding:10px 12px;border:1.5px solid var(--line-2);border-radius:10px;
+  font-size:1rem;font-family:inherit;color:var(--ink);
+}
+.input-suffix span{font-size:.9rem;color:var(--muted)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.compare figure{margin:0;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.compare img{max-width:100%;max-height:150px;border-radius:6px;display:block;margin:0 auto}
+.compare figcaption{font-size:.78rem;color:var(--muted);margin-top:6px;line-height:1.35}
+.compare figcaption span{display:block}
+.compare .big{font-weight:700;color:var(--ink);display:block;font-size:.92rem}
+
+/* ---------- heic ---------- */
+.heic-list{margin-top:14px;display:grid;gap:10px}
+.heic-item{display:flex;align-items:center;gap:12px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px}
+.heic-item img{width:46px;height:46px;object-fit:cover;border-radius:8px;background:#e2e8f0}
+.heic-item .meta{flex:1;min-width:0}
+.heic-item .name{font-size:.86rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heic-item .sub{font-size:.78rem;color:var(--muted)}
+.heic-item a{font-size:.84rem;font-weight:700;color:var(--blue-600);text-decoration:none}
+
+/* ---------- pro ---------- */
+.pro{
+  background:#0f172a;color:#e2e8f0;border-radius:var(--radius);padding:16px;margin-bottom:14px;
+}
+.pro-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.pro-badge{background:#f8fafc;color:#0f172a;font-weight:800;font-size:.74rem;padding:3px 8px;border-radius:6px;letter-spacing:.04em}
+.pro-count{font-size:.82rem;color:#cbd5e1}
+.pro p{font-size:.86rem;color:#cbd5e1;margin:0 0 10px}
+.pro .btn-ghost{background:transparent;border-color:#334155;color:#94a3b8}
+
+.foot{font-size:.8rem;color:var(--muted);margin-top:8px}
+.foot p{margin:0 0 8px}
+.foot-small{font-size:.74rem;color:#94a3b8}
+
+@media (min-width:520px){
+  .chips{grid-template-columns:repeat(3,1fr)}
+  .capture-row{grid-template-columns:1fr 1fr}
+  .result-grid{grid-template-columns:200px 1fr}
+}
+
+</style>
+</head>
+<body>
+<main class="app">
+
+  <header class="hero">
+    <div class="hero-mark" aria-hidden="true">
+      <svg viewBox="0 0 100 100" width="34" height="34"><rect width="100" height="100" rx="22" fill="#0f172a"/><circle cx="50" cy="40" r="16" fill="#f8fafc"/><path d="M20 92c0-17 13-30 30-30s30 13 30 30z" fill="#f8fafc"/></svg>
+    </div>
+    <div>
+      <h1>Foto lista para tu documento</h1>
+      <p class="hero-sub">Cédula, pasaporte y visa en el tamaño exacto. Sin instalar nada y sin subir tu foto a ningún servidor.</p>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Herramientas">
+    <button class="tab is-active" role="tab" aria-selected="true" data-tab="doc">Foto documento</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="comprimir">Comprimir</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="heic">HEIC a JPG</button>
+  </nav>
+
+  <!-- ================= FOTO DOCUMENTO ================= -->
+  <section id="panel-doc" class="panel is-active" role="tabpanel">
+
+    <div class="card">
+      <div class="card-label">1. ¿Para qué documento?</div>
+      <div class="chips" id="presets">
+        <button class="chip is-active" data-preset="cedula">
+          <span class="chip-title">Cédula</span>
+          <span class="chip-meta">Colombia · 4 × 5 cm</span>
+        </button>
+        <button class="chip" data-preset="pasaporte">
+          <span class="chip-title">Pasaporte</span>
+          <span class="chip-meta">3,5 × 4,5 cm</span>
+        </button>
+        <button class="chip" data-preset="visa">
+          <span class="chip-title">Visa EE. UU.</span>
+          <span class="chip-meta">5 × 5 cm · 600 × 600</span>
+        </button>
+      </div>
+      <div class="req" id="req"></div>
+    </div>
+
+    <div class="card" id="capture-card">
+      <div class="card-label">2. Toma o elige la foto</div>
+      <div class="capture-row">
+        <button class="btn btn-primary btn-lg" id="btn-camera">
+          <span class="ico" aria-hidden="true">📷</span> Tomar foto
+        </button>
+        <button class="btn btn-ghost btn-lg" id="btn-gallery">
+          <span class="ico" aria-hidden="true">🖼️</span> Elegir de galería
+        </button>
+      </div>
+      <p class="hint">Ponte de frente, con luz pareja y el fondo más claro que puedas. No uses gorra ni gafas oscuras.</p>
+      <input type="file" id="file-camera" accept="image/*" capture="user" hidden>
+      <input type="file" id="file-gallery" accept="image/*,.heic,.heif" hidden>
+
+      <button class="link-btn" id="btn-qr">Estoy en computador, quiero usar mi celular</button>
+      <div class="qr-box" id="qr-box" hidden>
+        <div class="qr-frame"><img id="qr-img" alt="Código QR para abrir la app en el celular"></div>
+        <div class="qr-copy">
+          <strong>Escanea este código con la cámara del celular</strong>
+          <p>Se abre la misma página en tu teléfono. Tomas la foto ahí y aparece aquí, en la pantalla del computador, sin cables ni correos.</p>
+          <p class="qr-status" id="qr-status">Preparando la conexión…</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card editor" id="editor" hidden>
+      <div class="card-label">3. Acomoda la cara dentro de la guía</div>
+      <div class="stage-wrap">
+        <div class="stage" id="stage">
+          <canvas id="preview"></canvas>
+          <svg class="guide" id="guide" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true">
+            <ellipse id="guide-head" cx="50" cy="50" rx="26" ry="40" fill="none" stroke="#f8fafc" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.9"/>
+            <line id="guide-chin" x1="6" y1="94" x2="94" y2="94" stroke="#f8fafc" stroke-width="1" stroke-dasharray="4 3" opacity="0.85"/>
+            <line id="guide-top" x1="6" y1="8" x2="94" y2="8" stroke="#f8fafc" stroke-width="1" stroke-dasharray="4 3" opacity="0.85"/>
+          </svg>
+        </div>
+      </div>
+      <div class="stage-tools">
+        <label class="zoom">
+          <span>Zoom</span>
+          <input type="range" id="zoom" min="1" max="3" step="0.01" value="1">
+        </label>
+        <button class="btn btn-mini" id="btn-rotate" type="button">Girar 90°</button>
+        <button class="btn btn-mini" id="btn-reset" type="button">Centrar</button>
+      </div>
+      <p class="hint">Arrastra la foto con el dedo para moverla y usa el zoom para acercarla. Las líneas marcan dónde va la coronilla y el mentón.</p>
+      <button class="btn btn-primary btn-lg btn-block" id="btn-use">Revisar y generar</button>
+    </div>
+
+    <div class="card result" id="result" hidden>
+      <div class="card-label">4. Tu foto</div>
+      <div class="result-grid">
+        <div class="result-preview"><img id="out-img" alt="Foto recortada al tamaño del documento"></div>
+        <div class="result-info">
+          <div class="result-dims" id="out-dims">—</div>
+          <ul class="checks" id="checks"></ul>
+          <a class="btn btn-primary btn-lg btn-block" id="btn-download" download>Descargar JPG</a>
+          <button class="btn btn-ghost btn-block" id="btn-back" type="button">Volver a recortar</button>
+        </div>
+      </div>
+      <p class="hint" id="out-note"></p>
+    </div>
+  </section>
+
+  <!-- ================= COMPRIMIR ================= -->
+  <section id="panel-comprimir" class="panel" role="tabpanel">
+    <div class="card">
+      <div class="card-label">Comprimir una imagen</div>
+      <p class="hint">Baja el peso de una foto para que quepa en un formulario o para enviarla por WhatsApp sin que pierda calidad visible.</p>
+      <div class="capture-row">
+        <button class="btn btn-primary btn-lg" id="btn-comp-pick"><span class="ico">🖼️</span> Elegir imagen</button>
+        <input type="file" id="file-comp" accept="image/*,.heic,.heif" hidden>
+      </div>
+      <div id="comp-ui" hidden>
+        <div class="field">
+          <label for="comp-max">Peso máximo</label>
+          <div class="input-suffix">
+            <input type="number" id="comp-max" min="30" max="5000" step="10" value="300">
+            <span>KB</span>
+          </div>
+        </div>
+        <div class="compare" id="comp-compare"></div>
+        <a class="btn btn-primary btn-lg btn-block" id="comp-download" download>Descargar imagen comprimida</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HEIC ================= -->
+  <section id="panel-heic" class="panel" role="tabpanel">
+    <div class="card">
+      <div class="card-label">Convertir HEIC a JPG</div>
+      <p class="hint">Las fotos del iPhone se guardan en HEIC y muchos formularios no las aceptan. Aquí las pasas a JPG, una o varias a la vez.</p>
+      <div class="capture-row">
+        <button class="btn btn-primary btn-lg" id="btn-heic-pick">Elegir archivos HEIC</button>
+        <input type="file" id="file-heic" accept=".heic,.heif,image/heic,image/heif" multiple hidden>
+      </div>
+      <div class="heic-list" id="heic-list"></div>
+    </div>
+  </section>
+
+  <!-- ================= PRO ================= -->
+  <div class="pro" id="pro">
+    <div class="pro-head">
+      <span class="pro-badge">Pro</span>
+      <span class="pro-count" id="free-count">10 fotos gratis por día</span>
+    </div>
+    <p>El plan Pro va a quitar el límite diario y va a sumar más tamaños y lotes grandes. Todavía no está a la venta: cuando esté, se activa desde aquí.</p>
+    <button class="btn btn-ghost btn-block" disabled>Pago próximamente</button>
+  </div>
+
+  <footer class="foot">
+    <p>Tus fotos no salen de tu teléfono ni de tu computador: todo el recorte y la compresión pasan en el navegador.</p>
+    <p class="foot-small">Medidas tomadas de la Registraduría Nacional (foto 4 × 5 cm, norma ICAO) y del Departamento de Estado de EE. UU. (visa 600 × 600 px, JPEG, máx. 240 KB). La oficina que recibe el documento tiene la última palabra.</p>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js" defer></script>
+<script defer>
+/* Foto documento — todo se procesa en el navegador. */
+(function () {
+  'use strict';
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* ---------------- presets ---------------- */
+  var PRESETS = {
+    cedula: {
+      id: 'cedula',
+      nombre: 'Cédula de ciudadanía (Colombia)',
+      medida: '4 × 5 cm',
+      w: 472, h: 591,
+      maxKB: 1000,
+      guide: { top: 0.06, bottom: 0.80, width: 0.62 },
+      headMin: 0.66, headMax: 0.86,
+      fondo: 'claro y parejo',
+      reqs: [
+        'Tamaño <strong>4 cm de ancho × 5 cm de alto</strong>, cara de frente.',
+        'La cabeza (coronilla a mentón) ocupa entre <strong>70 % y 80 %</strong> del alto.',
+        'Fondo claro y parejo. Ropa oscura, nunca blanca.',
+        'Sin gorra, sin gafas oscuras y el cabello detrás de las orejas.'
+      ],
+      fuente: 'Registraduría Nacional del Estado Civil'
+    },
+    pasaporte: {
+      id: 'pasaporte',
+      nombre: 'Pasaporte / foto tipo internacional',
+      medida: '3,5 × 4,5 cm',
+      w: 413, h: 531,
+      maxKB: 1000,
+      guide: { top: 0.07, bottom: 0.80, width: 0.60 },
+      headMin: 0.66, headMax: 0.86,
+      fondo: 'blanco o claro',
+      reqs: [
+        'Tamaño <strong>3,5 × 4,5 cm</strong> (norma ICAO, la que piden casi todos los pasaportes).',
+        'Cabeza de frente, coronilla a mentón entre <strong>70 % y 80 %</strong> del alto.',
+        'Fondo blanco o claro, sin sombras.',
+        'En Colombia la foto del pasaporte la toman en la oficina; este tamaño sirve para otros trámites y para el exterior.'
+      ],
+      fuente: 'Norma ICAO 9303'
+    },
+    visa: {
+      id: 'visa',
+      nombre: 'Visa de Estados Unidos',
+      medida: '5 × 5 cm · 600 × 600 px',
+      w: 600, h: 600,
+      maxKB: 240,
+      guide: { top: 0.16, bottom: 0.76, width: 0.58 },
+      headMin: 0.46, headMax: 0.74,
+      fondo: 'blanco',
+      reqs: [
+        'Cuadrada, mínimo <strong>600 × 600 px</strong> y máximo 1200 × 1200 px.',
+        'Archivo <strong>JPEG de 240 KB o menos</strong>, en color.',
+        'Fondo blanco, sin sombras, sin gafas.',
+        'Cabeza entre <strong>50 % y 69 %</strong> del alto, ojos a media altura.'
+      ],
+      fuente: 'Departamento de Estado de EE. UU.'
+    }
+  };
+
+  var state = {
+    preset: PRESETS.cedula,
+    img: null,
+    zoom: 1,
+    cx: 0, cy: 0,
+    baseScale: 1,
+    fileName: 'foto.jpg',
+    outBlob: null,
+    outCanvas: null,
+    receiveRoom: null,
+    peer: null,
+    conn: null
+  };
+
+  /* ---------------- helpers ---------------- */
+  function fmtKB(bytes) { return Math.max(1, Math.round(bytes / 1024)); }
+
+  function toast(el, msg) { if (el) el.textContent = msg; }
+
+  function loadLocal(k, d) {
+    try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; }
+  }
+  function saveLocal(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  function blobToBitmap(blob) {
+    if (window.createImageBitmap) {
+      return createImageBitmap(blob, { imageOrientation: 'from-image' }).catch(function () {
+        return createImageBitmap(blob);
+      }).catch(function () { return viaImg(blob); });
+    }
+    return viaImg(blob);
+  }
+  function viaImg(blob) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(blob);
+      var im = new Image();
+      im.onload = function () {
+        var c = document.createElement('canvas');
+        c.width = im.naturalWidth; c.height = im.naturalHeight;
+        c.getContext('2d').drawImage(im, 0, 0);
+        URL.revokeObjectURL(url);
+        createImageBitmap(c).then(res, rej);
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); rej(new Error('imagen')); };
+      im.src = url;
+    });
+  }
+
+  function isHeic(file) {
+    return /heic|heif/i.test(file.type || '') || /\.hei[cf]$/i.test(file.name || '');
+  }
+
+  function decodeFile(file) {
+    if (isHeic(file) && window.heic2any) {
+      return heic2any({ blob: file, toType: 'image/jpeg', quality: 0.92 })
+        .then(function (out) { return blobToBitmap(Array.isArray(out) ? out[0] : out); })
+        .catch(function () { throw new Error('No pudimos abrir este HEIC. Prueba con otra foto.'); });
+    }
+    return blobToBitmap(file).catch(function () {
+      if (window.heic2any) {
+        return heic2any({ blob: file, toType: 'image/jpeg', quality: 0.92 })
+          .then(function (out) { return blobToBitmap(Array.isArray(out) ? out[0] : out); });
+      }
+      throw new Error('No pudimos abrir esta imagen.');
+    });
+  }
+
+  /* ---------------- tabs ---------------- */
+  $$('.tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      $$('.tab').forEach(function (x) { x.classList.remove('is-active'); x.setAttribute('aria-selected', 'false'); });
+      t.classList.add('is-active'); t.setAttribute('aria-selected', 'true');
+      $$('.panel').forEach(function (p) { p.classList.remove('is-active'); });
+      $('#panel-' + t.dataset.tab).classList.add('is-active');
+      if (t.dataset.tab === 'doc' && state.img) setTimeout(layoutStage, 30);
+    });
+  });
+
+  /* ---------------- preset picker ---------------- */
+  function renderPreset() {
+    var p = state.preset;
+    var ul = document.createElement('ul');
+    p.reqs.forEach(function (r) { var li = document.createElement('li'); li.innerHTML = r; ul.appendChild(li); });
+    var box = $('#req');
+    box.innerHTML = '<div><strong>' + p.nombre + '</strong> · ' + p.medida + ' · máximo ' + p.maxKB + ' KB</div>';
+    box.appendChild(ul);
+    // guía
+    var g = p.guide;
+    var head = $('#guide-head');
+    head.setAttribute('cx', 50);
+    head.setAttribute('cy', ((g.top + g.bottom) / 2 * 100).toFixed(1));
+    head.setAttribute('rx', (g.width * 50).toFixed(1));
+    head.setAttribute('ry', ((g.bottom - g.top) / 2 * 100).toFixed(1));
+    $('#guide-chin').setAttribute('y1', (g.bottom * 100).toFixed(1));
+    $('#guide-chin').setAttribute('y2', (g.bottom * 100).toFixed(1));
+    $('#guide-top').setAttribute('y1', (g.top * 100).toFixed(1));
+    $('#guide-top').setAttribute('y2', (g.top * 100).toFixed(1));
+    var st = $('#stage');
+    st.style.aspectRatio = p.w + ' / ' + p.h;
+  }
+  $$('#presets .chip').forEach(function (c) {
+    c.addEventListener('click', function () {
+      $$('#presets .chip').forEach(function (x) { x.classList.remove('is-active'); });
+      c.classList.add('is-active');
+      state.preset = PRESETS[c.dataset.preset];
+      renderPreset();
+      if (state.img) { fitStage(); }
+    });
+  });
+
+  /* ---------------- stage ---------------- */
+  var stage = $('#stage'), preview = $('#preview');
+
+  function stageSize() {
+    var r = stage.getBoundingClientRect();
+    return { W: r.width || 320, H: r.height || (320 * state.preset.h / state.preset.w) };
+  }
+
+  function fitStage() {
+    if (!state.img) return;
+    var s = stageSize();
+    var img = state.img;
+    var base = Math.max(s.W / img.width, s.H / img.height);
+    state.baseScale = base;
+    state.zoom = 1;
+    state.cx = s.W / 2;
+    state.cy = s.H / 2;
+    $('#zoom').value = 1;
+    renderStage();
+  }
+
+  function layoutStage() {
+    var s = stageSize();
+    var img = state.img;
+    if (!img) return;
+    var base = Math.max(s.W / img.width, s.H / img.height);
+    // conservar zoom relativo
+    state.baseScale = base;
+    clampView();
+    renderStage();
+  }
+
+  function scale() { return state.baseScale * state.zoom; }
+
+  function clampView() {
+    var s = stageSize(), img = state.img, k = scale();
+    var hw = img.width * k / 2, hh = img.height * k / 2;
+    var minX = s.W - hw, maxX = hw;
+    var minY = s.H - hh, maxY = hh;
+    state.cx = Math.min(maxX, Math.max(minX, state.cx));
+    state.cy = Math.min(maxY, Math.max(minY, state.cy));
+  }
+
+  function renderStage() {
+    if (!state.img) return;
+    var s = stageSize(), img = state.img, k = scale();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    preview.width = Math.round(s.W * dpr);
+    preview.height = Math.round(s.H * dpr);
+    preview.style.width = s.W + 'px';
+    preview.style.height = s.H + 'px';
+    var ctx = preview.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 0, s.W, s.H);
+    ctx.imageSmoothingQuality = 'high';
+    var w = img.width * k, h = img.height * k;
+    ctx.drawImage(img, state.cx - w / 2, state.cy - h / 2, w, h);
+  }
+
+  /* arrastrar y pellizcar */
+  var pointers = new Map(), lastDist = 0, lastMid = null;
+  stage.addEventListener('pointerdown', function (e) {
+    stage.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    lastMid = null; lastDist = 0;
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (!pointers.has(e.pointerId)) return;
+    var prev = pointers.get(e.pointerId);
+    var cur = { x: e.clientX, y: e.clientY };
+    if (pointers.size === 1) {
+      state.cx += cur.x - prev.x;
+      state.cy += cur.y - prev.y;
+      clampView(); renderStage();
+    } else if (pointers.size === 2) {
+      pointers.set(e.pointerId, cur);
+      var pts = Array.from(pointers.values());
+      var dx = pts[0].x - pts[1].x, dy = pts[0].y - pts[1].y;
+      var dist = Math.hypot(dx, dy);
+      var mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+      if (lastDist) {
+        var z = Math.min(3, Math.max(1, state.zoom * (dist / lastDist)));
+        zoomTo(z);
+        state.cx += mid.x - lastMid.x;
+        state.cy += mid.y - lastMid.y;
+        clampView(); renderStage();
+      }
+      lastDist = dist; lastMid = mid;
+      return;
+    }
+    pointers.set(e.pointerId, cur);
+  });
+  function endPointer(e) { pointers.delete(e.pointerId); lastDist = 0; lastMid = null; }
+  stage.addEventListener('pointerup', endPointer);
+  stage.addEventListener('pointercancel', endPointer);
+  stage.addEventListener('pointerleave', endPointer);
+
+  function zoomTo(z) {
+    state.zoom = Math.min(3, Math.max(1, z));
+    $('#zoom').value = state.zoom;
+  }
+  $('#zoom').addEventListener('input', function (e) {
+    zoomTo(parseFloat(e.target.value));
+    clampView(); renderStage();
+  });
+
+  $('#btn-rotate').addEventListener('click', function () {
+    if (!state.img) return;
+    var c = document.createElement('canvas');
+    c.width = state.img.height; c.height = state.img.width;
+    var ctx = c.getContext('2d');
+    ctx.translate(c.width / 2, c.height / 2);
+    ctx.rotate(Math.PI / 2);
+    ctx.drawImage(state.img, -state.img.width / 2, -state.img.height / 2);
+    createImageBitmap(c).then(function (bm) { state.img = bm; fitStage(); });
+  });
+  $('#btn-reset').addEventListener('click', fitStage);
+
+  window.addEventListener('resize', function () { if (state.img) layoutStage(); });
+
+  /* ---------------- carga de archivo ---------------- */
+  function startFromBlob(blob, name) {
+    state.fileName = (name || 'foto.jpg').replace(/\.[a-z0-9]+$/i, '') || 'foto';
+    return decodeFile(blob).then(function (bm) {
+      state.img = bm;
+      $('#editor').hidden = false;
+      $('#result').hidden = true;
+      renderPreset();
+      // esperar a que el layout aplique el aspect-ratio
+      requestAnimationFrame(function () {
+        fitStage();
+        $('#editor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }).catch(function (err) {
+      alert(err && err.message ? err.message : 'No pudimos abrir la imagen.');
+    });
+  }
+
+  function pickHandler(input, onFile) {
+    input.addEventListener('change', function () {
+      var f = input.files && input.files[0];
+      if (f) onFile(f);
+      input.value = '';
+    });
+  }
+
+  pickHandler($('#file-camera'), function (f) { startFromBlob(f, f.name); });
+  pickHandler($('#file-gallery'), function (f) { startFromBlob(f, f.name); });
+  $('#btn-camera').addEventListener('click', function () { $('#file-camera').click(); });
+  $('#btn-gallery').addEventListener('click', function () { $('#file-gallery').click(); });
+
+  /* ---------------- generar ---------------- */
+  function cropRect() {
+    var s = stageSize(), k = scale();
+    return {
+      x: (0 - (state.cx - state.img.width * k / 2)) / k,
+      y: (0 - (state.cy - state.img.height * k / 2)) / k,
+      w: s.W / k,
+      h: s.H / k
+    };
+  }
+
+  function drawOutput() {
+    var p = state.preset, r = cropRect();
+    var c = document.createElement('canvas');
+    c.width = p.w; c.height = p.h;
+    var ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, p.w, p.h);
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(state.img, r.x, r.y, r.w, r.h, 0, 0, p.w, p.h);
+    return c;
+  }
+
+  function encode(canvas, maxKB) {
+    var q = 0.92, tries = 0;
+    function step() {
+      return new Promise(function (res) {
+        canvas.toBlob(function (b) { res(b); }, 'image/jpeg', q);
+      }).then(function (blob) {
+        if (!blob) return null;
+        if (blob.size <= maxKB * 1024 || q <= 0.42 || tries >= 8) return blob;
+        tries++; q -= 0.07;
+        return step();
+      });
+    }
+    return step();
+  }
+
+  /* ---------------- análisis de la foto ---------------- */
+  function faceEstimate(rows, rowMin, rowMax, w, h) {
+    var thr = Math.max(4, w * 0.05);
+    var bands = [], cur = null;
+    for (var y = 0; y < h; y++) {
+      if (rows[y] >= thr) { if (!cur) cur = { top: y, bot: y }; cur.bot = y; }
+      else if (cur) { bands.push(cur); cur = null; }
+    }
+    if (cur) bands.push(cur);
+    if (!bands.length) return null;
+    var band = bands[0];
+    for (var i = 0; i < bands.length; i++) {
+      if (bands[i].bot - bands[i].top >= 0.18 * h) { band = bands[i]; break; }
+    }
+    var widths = [];
+    for (var y2 = band.top; y2 <= band.bot; y2++) {
+      widths.push({ y: y2, w: Math.max(0, rowMax[y2] - rowMin[y2] + 1), c: (rowMin[y2] + rowMax[y2]) / 2 });
+    }
+    var headEnd = Math.min(widths.length - 1, Math.floor(widths.length * 0.45));
+    var headW = 0, headRow = 0;
+    for (var k = 0; k <= headEnd; k++) { if (widths[k].w > headW) { headW = widths[k].w; headRow = k; } }
+    if (!headW) return null;
+    // el cuello es el punto más angosto después de la cabeza
+    var minW = headW, minRow = -1;
+    for (var k2 = headRow + 1; k2 < widths.length; k2++) {
+      if (widths[k2].w < minW) { minW = widths[k2].w; minRow = k2; }
+    }
+    var sx = 0, n = 0;
+    for (var k3 = 0; k3 <= headRow; k3++) { sx += widths[k3].c; n++; }
+    var crown = Math.max(0, band.top - headW * 0.30);
+    var chin;
+    if (minRow > 0 && minW < headW * 0.74) chin = widths[minRow].y;
+    else chin = Math.min(h - 1, crown + headW * 1.34);
+    return { ratio: (chin - crown) / h, cx: n ? (sx / n) / w : 0.5, top: crown / h, chin: chin / h };
+  }
+
+  function analyze(canvas, preset) {
+    var ctx = canvas.getContext('2d', { willReadFrequently: true });
+    var w = canvas.width, h = canvas.height;
+    var d = ctx.getImageData(0, 0, w, h).data;
+    var lum = new Float32Array(w * h);
+    for (var i = 0, p = 0; i < d.length; i += 4, p++) {
+      lum[p] = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+    }
+
+    // fondo: borde superior y laterales de la mitad de arriba
+    var sum = 0, sum2 = 0, n = 0;
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        var edge = (y < h * 0.10) || (y < h * 0.55 && (x < w * 0.09 || x > w * 0.91));
+        if (!edge) continue;
+        var v = lum[y * w + x];
+        sum += v; sum2 += v * v; n++;
+      }
+    }
+    var bgMean = n ? sum / n : 0;
+    var bgSd = n ? Math.sqrt(Math.max(0, sum2 / n - bgMean * bgMean)) : 0;
+
+    // iluminación general
+    var all = 0;
+    for (var q = 0; q < lum.length; q += 3) all += lum[q];
+    var mean = all / Math.ceil(lum.length / 3);
+
+    // ropa: franja inferior
+    var cloSum = 0, cloN = 0;
+    for (var yy = Math.floor(h * 0.86); yy < h; yy++) {
+      for (var xx = 0; xx < w; xx++) { cloSum += lum[yy * w + xx]; cloN++; }
+    }
+    var clothMean = cloN ? cloSum / cloN : 0;
+
+    // nitidez (varianza del laplaciano) sobre versión reducida
+    var sw = Math.min(400, w), sh = Math.max(1, Math.round(h * (sw / w)));
+    var sc = document.createElement('canvas'); sc.width = sw; sc.height = sh;
+    var sctx = sc.getContext('2d', { willReadFrequently: true });
+    sctx.drawImage(canvas, 0, 0, sw, sh);
+    var sd = sctx.getImageData(0, 0, sw, sh).data;
+    var g = new Float32Array(sw * sh);
+    for (var j = 0, pp = 0; j < sd.length; j += 4, pp++) g[pp] = 0.299 * sd[j] + 0.587 * sd[j + 1] + 0.114 * sd[j + 2];
+    var lapSum = 0, lapSum2 = 0, lapN = 0;
+    for (var y2 = 1; y2 < sh - 1; y2++) {
+      for (var x2 = 1; x2 < sw - 1; x2++) {
+        var idx = y2 * sw + x2;
+        var lv = -4 * g[idx] + g[idx - 1] + g[idx + 1] + g[idx - sw] + g[idx + sw];
+        lapSum += lv; lapSum2 += lv * lv; lapN++;
+      }
+    }
+    var sharp = lapN ? (lapSum2 / lapN - Math.pow(lapSum / lapN, 2)) : 0;
+
+    // estimación de la cara por tono de piel
+    var rows = new Int32Array(h), rowMin = new Int32Array(h).fill(w), rowMax = new Int32Array(h).fill(-1);
+    for (var yr = 0; yr < h; yr++) {
+      var c = 0, mn = w, mx = -1;
+      for (var xr = 0; xr < w; xr++) {
+        var ii = (yr * w + xr) * 4, R = d[ii], G = d[ii + 1], B = d[ii + 2];
+        if (R > 60 && G > 30 && B > 15 && R > G && G >= B * 0.8) {
+          var cb = 128 - 0.168736 * R - 0.331264 * G + 0.5 * B;
+          var cr = 128 + 0.5 * R - 0.418688 * G - 0.081312 * B;
+          if (cb > 75 && cb < 137 && cr > 130 && cr < 182) {
+            c++; if (xr < mn) mn = xr; if (xr > mx) mx = xr;
+          }
+        }
+      }
+      rows[yr] = c; rowMin[yr] = mn; rowMax[yr] = mx;
+    }
+    var face = faceEstimate(rows, rowMin, rowMax, w, h);
+
+    return {
+      bgMean: bgMean, bgSd: bgSd, mean: mean, clothMean: clothMean,
+      sharp: sharp, face: face
+    };
+  }
+
+  function buildChecks(canvas, blob, preset, a) {
+    var out = [];
+    function add(level, mark, html) { out.push({ level: level, mark: mark, html: html }); }
+
+    add('ok', '✓', 'Medidas exactas: <strong>' + preset.w + ' × ' + preset.h + ' px</strong> (' + preset.medida + ').');
+    var kb = fmtKB(blob.size);
+    if (blob.size <= preset.maxKB * 1024) add('ok', '✓', 'Pesa <strong>' + kb + ' KB</strong>, dentro del límite de ' + preset.maxKB + ' KB.');
+    else add('bad', '✗', 'Pesa <strong>' + kb + ' KB</strong> y el límite es ' + preset.maxKB + ' KB.');
+
+    if (a.bgMean >= 175 && a.bgSd <= 38) add('ok', '✓', 'El fondo es claro y parejo.');
+    else if (a.bgMean >= 140 && a.bgSd <= 55) add('warn', '!', 'El fondo es más bien oscuro o tiene sombras. Busca una pared lisa y bien iluminada.');
+    else add('bad', '✗', 'El fondo no es claro ni parejo. El documento pide fondo blanco o claro, sin sombras.');
+
+    if (a.mean >= 95 && a.mean <= 225) add('ok', '✓', 'La luz de la cara está bien.');
+    else if (a.mean < 95) add('warn', '!', 'La foto está oscura. Ponte frente a una ventana o con más luz.');
+    else add('warn', '!', 'La foto está muy clara y puede perder detalle. Baja un poco la luz o aléjate del foco.');
+
+    if (a.sharp >= 40) add('ok', '✓', 'La foto se ve nítida.');
+    else if (a.sharp >= 18) add('warn', '!', 'La foto se ve un poco suave. Apoya el celular o sosténlo firme y vuelve a tomarla.');
+    else add('bad', '✗', 'La foto está borrosa. Tómala de nuevo con el celular quieto.');
+
+    if (preset.id === 'cedula' && a.clothMean > 170) add('warn', '!', 'Abajo se ve ropa clara. Para la cédula piden ropa oscura o de color fuerte.');
+    else if (preset.id === 'cedula' && a.clothMean <= 170) add('ok', '✓', 'La ropa de abajo se ve oscura, como piden.');
+
+    if (a.face) {
+      var pct = Math.round(a.face.ratio * 100);
+      var lo = Math.round(preset.headMin * 100), hi = Math.round(preset.headMax * 100);
+      var centered = Math.abs(a.face.cx - 0.5) < 0.09;
+      if (a.face.ratio >= preset.headMin && a.face.ratio <= preset.headMax && centered) {
+        add('ok', '✓', 'Calculamos que la cara ocupa cerca del <strong>' + pct + ' %</strong> del alto y está centrada.');
+      } else if (!centered) {
+        add('warn', '!', 'La cara se ve corrida hacia un lado. Mueve la foto para centrarla en la guía.');
+      } else {
+        add('warn', '!', 'Calculamos que la cara ocupa cerca del <strong>' + pct + ' %</strong> del alto; para este documento debe quedar entre ' + lo + ' % y ' + hi + ' %. Usa el zoom o mueve la foto.');
+      }
+    } else {
+      add('warn', '!', 'No pudimos ubicar la cara con claridad. Guíate por las líneas de la coronilla y el mentón.');
+    }
+    return out;
+  }
+
+  $('#btn-use').addEventListener('click', function () {
+    if (!state.img) return;
+    var uses = loadLocal('fotodoc_uses', { day: '', n: 0 });
+    var today = new Date().toISOString().slice(0, 10);
+    if (uses.day !== today) uses = { day: today, n: 0 };
+    if (uses.n >= 10) {
+      alert('Llegaste a las 10 fotos gratis de hoy. Vuelve mañana o usa el plan Pro cuando esté disponible.');
+      return;
+    }
+    var canvas = drawOutput();
+    var preset = state.preset;
+    encode(canvas, preset.maxKB).then(function (blob) {
+      state.outBlob = blob;
+      state.outCanvas = canvas;
+      var url = URL.createObjectURL(blob);
+      $('#out-img').src = url;
+      $('#out-dims').textContent = preset.w + ' × ' + preset.h + ' px · ' + fmtKB(blob.size) + ' KB';
+      var a = analyze(canvas, preset);
+      var checks = buildChecks(canvas, blob, preset, a);
+      var ul = $('#checks');
+      ul.innerHTML = '';
+      checks.forEach(function (c) {
+        var li = document.createElement('li');
+        li.className = c.level;
+        li.innerHTML = '<span class="mark">' + c.mark + '</span><span class="txt">' + c.html + '</span>';
+        ul.appendChild(li);
+      });
+      $('#out-note').innerHTML = 'Medidas de referencia: ' + preset.fuente + '. La oficina que recibe el documento tiene la última palabra.';
+      var link = $('#btn-download');
+      link.href = url;
+      link.download = (state.fileName || 'foto') + '-' + preset.id + '-' + preset.w + 'x' + preset.h + '.jpg';
+      $('#result').hidden = false;
+      uses.n++; saveLocal('fotodoc_uses', uses);
+      updateFree();
+      $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (state.receiveRoom && state.conn && state.conn.open) {
+        sendToDesktop(blob);
+      }
+    });
+  });
+
+  $('#btn-back').addEventListener('click', function () {
+    $('#result').hidden = true;
+    $('#editor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  function updateFree() {
+    var uses = loadLocal('fotodoc_uses', { day: '', n: 0 });
+    var today = new Date().toISOString().slice(0, 10);
+    var n = uses.day === today ? uses.n : 0;
+    $('#free-count').textContent = Math.max(0, 10 - n) + ' de 10 fotos gratis hoy';
+  }
+  updateFree();
+
+  /* ---------------- comprimir ---------------- */
+  var comp = { canvas: null, name: 'imagen', orig: 0, origUrl: null, url: null };
+
+  function toBlob(canvas, q) {
+    return new Promise(function (res) { canvas.toBlob(res, 'image/jpeg', q); });
+  }
+
+  async function fitBlob(canvas, maxKB) {
+    var qualities = [0.95, 0.9, 0.86, 0.82, 0.78, 0.74, 0.7, 0.66, 0.62, 0.58, 0.54, 0.5, 0.46, 0.42, 0.38, 0.34];
+    var best = null;
+    for (var i = 0; i < qualities.length; i++) {
+      var b = await toBlob(canvas, qualities[i]);
+      if (!b) continue;
+      best = b;
+      if (b.size <= maxKB * 1024) return b;
+    }
+    var scale = 0.85;
+    while (scale > 0.32) {
+      var tmp = document.createElement('canvas');
+      tmp.width = Math.max(1, Math.round(canvas.width * scale));
+      tmp.height = Math.max(1, Math.round(canvas.height * scale));
+      tmp.getContext('2d').drawImage(canvas, 0, 0, tmp.width, tmp.height);
+      var qs = [0.86, 0.78, 0.7, 0.62, 0.54, 0.46];
+      for (var j = 0; j < qs.length; j++) {
+        var b2 = await toBlob(tmp, qs[j]);
+        if (!b2) continue;
+        best = b2;
+        if (b2.size <= maxKB * 1024) return b2;
+      }
+      scale *= 0.85;
+    }
+    return best;
+  }
+
+  async function compRender() {
+    if (!comp.canvas) return;
+    var maxKB = parseInt($('#comp-max').value, 10) || 300;
+    var blob = await fitBlob(comp.canvas, maxKB);
+    if (!blob) return;
+    if (comp.url) URL.revokeObjectURL(comp.url);
+    comp.url = URL.createObjectURL(blob);
+    var dims = await new Promise(function (res) {
+      var im = new Image();
+      im.onload = function () { res(im.naturalWidth + ' × ' + im.naturalHeight); };
+      im.onerror = function () { res(''); };
+      im.src = comp.url;
+    });
+    var pct = comp.orig ? Math.round((1 - blob.size / comp.orig) * 100) : 0;
+    $('#comp-compare').innerHTML = '' +
+      '<figure><img src="' + comp.url + '" alt="Imagen comprimida"><figcaption><span class="big">' + fmtKB(blob.size) + ' KB</span><span>después · ' + dims + ' px</span></figcaption></figure>' +
+      '<figure><img src="' + comp.origUrl + '" alt="Imagen original"><figcaption><span class="big">' + fmtKB(comp.orig) + ' KB</span><span>antes</span></figcaption></figure>';
+    var a = $('#comp-download');
+    a.href = comp.url;
+    a.download = comp.name + '-comprimida.jpg';
+    a.textContent = blob.size <= maxKB * 1024
+      ? 'Descargar JPG de ' + fmtKB(blob.size) + ' KB (' + pct + ' % menos)'
+      : 'Descargar igual: ' + fmtKB(blob.size) + ' KB, no baja de ' + maxKB + ' KB';
+  }
+
+  pickHandler($('#file-comp'), function (f) {
+    decodeFile(f).then(function (bm) {
+      var maxDim = 3200;
+      var w = bm.width, h = bm.height;
+      var k = Math.min(1, maxDim / Math.max(w, h));
+      var c = document.createElement('canvas');
+      c.width = Math.round(w * k); c.height = Math.round(h * k);
+      c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+      comp.canvas = c;
+      comp.name = (f.name || 'imagen').replace(/\.[a-z0-9]+$/i, '');
+      comp.orig = f.size;
+      if (comp.origUrl) URL.revokeObjectURL(comp.origUrl);
+      comp.origUrl = URL.createObjectURL(f);
+      $('#comp-ui').hidden = false;
+      compRender();
+    }).catch(function (e) { alert(e.message || 'No pudimos abrir la imagen.'); });
+  });
+  $('#btn-comp-pick').addEventListener('click', function () { $('#file-comp').click(); });
+  $('#comp-max').addEventListener('change', compRender);
+  $('#comp-max').addEventListener('input', compRender);
+
+  /* ---------------- HEIC ---------------- */
+  $('#btn-heic-pick').addEventListener('click', function () { $('#file-heic').click(); });
+  $('#file-heic').addEventListener('change', function (e) {
+    var files = Array.prototype.slice.call(e.target.files || []);
+    e.target.value = '';
+    var list = $('#heic-list');
+    files.forEach(function (f) {
+      var row = document.createElement('div');
+      row.className = 'heic-item';
+      row.innerHTML = '<div class="meta"><div class="name">' + (f.name || 'foto.heic') + '</div><div class="sub">Convirtiendo…</div></div>';
+      list.appendChild(row);
+      if (!window.heic2any) {
+        row.querySelector('.sub').textContent = 'Este navegador no puede convertir HEIC.';
+        return;
+      }
+      heic2any({ blob: f, toType: 'image/jpeg', quality: 0.9 }).then(function (out) {
+        var blob = Array.isArray(out) ? out[0] : out;
+        var url = URL.createObjectURL(blob);
+        row.innerHTML = '<img src="' + url + '" alt=""><div class="meta"><div class="name">' + (f.name || 'foto.heic') + '</div><div class="sub">JPG · ' + fmtKB(blob.size) + ' KB</div></div>';
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = (f.name || 'foto').replace(/\.[a-z0-9]+$/i, '') + '.jpg';
+        a.textContent = 'Descargar';
+        row.appendChild(a);
+      }).catch(function () {
+        row.querySelector('.sub').textContent = 'No se pudo convertir.';
+      });
+    });
+  });
+
+  /* ---------------- QR / enviar del celular al computador ---------------- */
+  var qrStarted = false;
+
+  function randRoom() {
+    var chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+    var s = '';
+    for (var i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)];
+    return s;
+  }
+
+  function drawQR(text) {
+    try {
+      var qr = qrcode(0, 'M');
+      qr.addData(text);
+      qr.make();
+      $('#qr-img').src = qr.createDataURL(6, 4);
+    } catch (e) {
+      $('#qr-img').alt = 'No se pudo dibujar el código';
+    }
+  }
+
+  function startQR() {
+    $('#qr-box').hidden = false;
+    if (qrStarted) return;
+    qrStarted = true;
+    var room = randRoom();
+    var url = location.origin + location.pathname + '#recibir=' + room;
+    drawQR(url);
+    toast($('#qr-status'), 'Esperando la foto del celular…');
+    if (!window.Peer) {
+      toast($('#qr-status'), 'Este navegador no permite la conexión directa. Abre la página en el celular.');
+      return;
+    }
+    try {
+      state.peer = new Peer('fotodoc-' + room, { debug: 0 });
+    } catch (e) {
+      toast($('#qr-status'), 'No se pudo abrir la conexión. Abre la página en el celular.');
+      return;
+    }
+    state.peer.on('open', function () {
+      toast($('#qr-status'), 'Esperando la foto del celular…');
+    });
+    state.peer.on('error', function () {
+      toast($('#qr-status'), 'La conexión falló. Abre esta misma página en el celular y descarga la foto ahí.');
+    });
+    state.peer.on('connection', function (c) {
+      state.conn = c;
+      toast($('#qr-status'), 'Celular conectado. Toma la foto allá.');
+      c.on('data', function (d) {
+        if (d && d.type === 'foto' && d.dataUrl) {
+          toast($('#qr-status'), 'Foto recibida. Ajustándola…');
+          fetch(d.dataUrl).then(function (r) { return r.blob(); }).then(function (blob) {
+            return startFromBlob(blob, d.name || 'foto.jpg');
+          }).then(function () {
+            toast($('#qr-status'), 'Listo. La foto del celular está abajo para recortar.');
+          });
+        }
+      });
+    });
+  }
+
+  $('#btn-qr').addEventListener('click', startQR);
+
+  // modo receptor en el celular
+  function checkReceiveMode() {
+    var m = /recibir=([a-z0-9]+)/i.exec(location.hash || '');
+    if (!m) return;
+    state.receiveRoom = m[1];
+    var banner = document.createElement('div');
+    banner.className = 'card';
+    banner.style.borderLeft = '4px solid #2563eb';
+    banner.innerHTML = '<div class="card-label">Conectado al computador</div><p class="hint" style="margin:0">Toma la foto aquí. Cuando la generes, se envía sola a la pantalla del computador.</p><p class="hint" id="recv-status" style="margin:8px 0 0;font-weight:600;color:#2563eb">Conectando…</p>';
+    var panel = $('#panel-doc');
+    panel.insertBefore(banner, panel.firstChild);
+
+    if (!window.Peer) { toast($('#recv-status'), 'Sin conexión directa. Descarga la foto aquí mismo.'); return; }
+    var p = new Peer({ debug: 0 });
+    state.peer = p;
+    p.on('open', function () {
+      var c = p.connect('fotodoc-' + state.receiveRoom, { reliable: true });
+      state.conn = c;
+      c.on('open', function () { toast($('#recv-status'), 'Conectado. Toma la foto.'); });
+      c.on('error', function () { toast($('#recv-status'), 'No se pudo conectar. Puedes descargar la foto aquí.'); });
+    });
+    p.on('error', function () { toast($('#recv-status'), 'No se pudo conectar. Puedes descargar la foto aquí.'); });
+  }
+
+  function sendToDesktop(blob) {
+    if (!state.conn || !state.conn.open) return;
+    var c = document.createElement('canvas');
+    var im = new Image();
+    im.onload = function () {
+      var k = Math.min(1, 1600 / Math.max(im.width, im.height));
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      var dataUrl = c.toDataURL('image/jpeg', 0.9);
+      state.conn.send({ type: 'foto', dataUrl: dataUrl, name: state.fileName + '.jpg' });
+      toast($('#recv-status'), 'Foto enviada al computador.');
+    };
+    im.src = URL.createObjectURL(blob);
+  }
+
+  /* ---------------- inicio ---------------- */
+  function boot() {
+    renderPreset();
+    checkReceiveMode();
+    if (window.matchMedia && window.matchMedia('(pointer: fine)').matches && window.innerWidth >= 820) {
+      $('#btn-qr').style.display = 'block';
+    } else {
+      $('#btn-qr').style.display = 'none';
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+</script>
+</body>
+</html>
