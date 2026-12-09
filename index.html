@@ -1020,6 +1020,11 @@ body{
     e.target.value = '';
     var list = $('#heic-list');
     files.forEach(function (f) {
+      // si el mismo archivo ya está en la lista, quitar la fila vieja
+      Array.prototype.slice.call(list.querySelectorAll('.heic-item')).forEach(function (old) {
+        var n = old.querySelector('.name');
+        if (n && n.textContent === (f.name || 'foto.heic')) old.remove();
+      });
       var row = document.createElement('div');
       row.className = 'heic-item';
       row.innerHTML = '<div class="meta"><div class="name">' + (f.name || 'foto.heic') + '</div><div class="sub">Convirtiendo…</div></div>';
