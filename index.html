@@ -144,6 +144,15 @@ body{
 
 /* ---------- result ---------- */
 .result-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.bgbox{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.bg-title{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+.bg-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bgchip{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:.87rem;font-weight:600;color:var(--ink-2);background:#fff;border:1.5px solid var(--line-2);border-radius:999px;padding:8px 13px;cursor:pointer;line-height:1;user-select:none}
+.bgchip .dot{width:15px;height:15px;border-radius:50%;border:1px solid rgba(15,23,42,.22);flex:none}
+.bgchip.is-active{border-color:var(--blue-600);background:var(--blue-50);color:var(--blue)}
+#bg-color{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);border:0;padding:0}
+.bg-status{font-size:.86rem;color:var(--muted);margin:10px 0 0;min-height:1.15em}
+.bg-status.is-err{color:var(--amber)}
 .result-preview{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;justify-content:center}
 .result-preview img{max-width:100%;max-height:320px;border-radius:4px;display:block}
 .result-dims{font-weight:700;font-size:.95rem;margin-bottom:8px}
@@ -255,7 +264,7 @@ body{
           <span class="ico" aria-hidden="true">🖼️</span> Elegir de galería
         </button>
       </div>
-      <p class="hint">Ponte de frente, con luz pareja y el fondo más claro que puedas. No uses gorra ni gafas oscuras.</p>
+      <p class="hint">Ponte de frente, con luz pareja y el fondo más claro que puedas. No uses gorra ni gafas oscuras. Si tu pared no es blanca, no importa: después le ponemos fondo blanco.</p>
       <input type="file" id="file-camera" accept="image/*" capture="user" hidden>
       <input type="file" id="file-gallery" accept="image/*,.heic,.heif" hidden>
 
@@ -300,6 +309,18 @@ body{
         <div class="result-preview"><img id="out-img" alt="Foto recortada al tamaño del documento"></div>
         <div class="result-info">
           <div class="result-dims" id="out-dims">—</div>
+      <div class="bgbox">
+        <div class="bg-title">Fondo</div>
+        <div class="bg-chips" id="bg-chips">
+          <button type="button" class="bgchip" data-bg="blanco"><span class="dot" style="background:#ffffff"></span>Blanco</button>
+          <button type="button" class="bgchip" data-bg="azul"><span class="dot" style="background:#4a86c8"></span>Azul</button>
+          <button type="button" class="bgchip" data-bg="gris"><span class="dot" style="background:#e9edf2"></span>Gris claro</button>
+          <label class="bgchip" data-bg="otro" for="bg-color"><span class="dot" id="bg-otro-dot" style="background:#c62828"></span>Otro color</label>
+          <input type="color" id="bg-color" value="#c62828" aria-label="Elige el color de fondo">
+          <button type="button" class="bgchip" data-bg="original">Foto original</button>
+        </div>
+        <p class="bg-status" id="bg-status"></p>
+      </div>
           <ul class="checks" id="checks"></ul>
           <a class="btn btn-primary btn-lg btn-block" id="btn-download" download>Descargar JPG</a>
           <button class="btn btn-ghost btn-block" id="btn-back" type="button">Volver a recortar</button>
@@ -364,6 +385,7 @@ body{
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js" defer></script>
+<script src="fondo.js" defer></script>
 <script defer>
 /* Foto documento — todo se procesa en el navegador. */
 (function () {
@@ -436,6 +458,11 @@ body{
     fileName: 'foto.jpg',
     outBlob: null,
     outCanvas: null,
+    outUrl: null,
+    mask: null,
+    bg: 'blanco',
+    bgManual: false,
+    bgBusy: false,
     receiveRoom: null,
     peer: null,
     conn: null
@@ -838,7 +865,7 @@ body{
     };
   }
 
-  function buildChecks(canvas, blob, preset, a) {
+  function buildChecks(canvas, blob, preset, a, bg) {
     var out = [];
     function add(level, mark, html) { out.push({ level: level, mark: mark, html: html }); }
 
@@ -847,7 +874,9 @@ body{
     if (blob.size <= preset.maxKB * 1024) add('ok', '✓', 'Pesa <strong>' + kb + ' KB</strong>, dentro del límite de ' + preset.maxKB + ' KB.');
     else add('bad', '✗', 'Pesa <strong>' + kb + ' KB</strong> y el límite es ' + preset.maxKB + ' KB.');
 
-    if (a.bgMean >= 175 && a.bgSd <= 38) add('ok', '✓', 'El fondo es claro y parejo.');
+    if (bg && bg !== 'original') {
+      add('ok', '✓', 'Le pusimos un fondo <strong>' + nombreBg(bg) + '</strong> parejo detrás de la persona.');
+    } else if (a.bgMean >= 175 && a.bgSd <= 38) add('ok', '✓', 'El fondo es claro y parejo.');
     else if (a.bgMean >= 140 && a.bgSd <= 55) add('warn', '!', 'El fondo es más bien oscuro o tiene sombras. Busca una pared lisa y bien iluminada.');
     else add('bad', '✗', 'El fondo no es claro ni parejo. El documento pide fondo blanco o claro, sin sombras.');
 
@@ -879,25 +908,69 @@ body{
     return out;
   }
 
-  $('#btn-use').addEventListener('click', function () {
-    if (!state.img) return;
-    var uses = loadLocal('fotodoc_uses', { day: '', n: 0 });
-    var today = new Date().toISOString().slice(0, 10);
-    if (uses.day !== today) uses = { day: today, n: 0 };
-    if (uses.n >= 10) {
-      alert('Llegaste a las 10 fotos gratis de hoy. Vuelve mañana o usa el plan Pro cuando esté disponible.');
-      return;
-    }
-    var canvas = drawOutput();
+  /* ---------------- resultado y fondo ---------------- */
+  var BGCOL = { blanco: '#ffffff', azul: '#4a86c8', gris: '#e9edf2' };
+
+  function nombreBg(k) {
+    if (k === 'azul') return 'azul';
+    if (k === 'gris') return 'gris claro';
+    if (k === 'otro') return 'de color';
+    if (k === 'original') return 'original';
+    return 'blanco';
+  }
+
+  function colorBg() {
+    if (state.bg === 'otro') return ($('#bg-color') && $('#bg-color').value) || '#ffffff';
+    return BGCOL[state.bg] || '#ffffff';
+  }
+
+  function estadoBg(msg, err) {
+    var el = $('#bg-status');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.classList.toggle('is-err', !!err);
+  }
+
+  function marcarBg() {
+    $$('#bg-chips .bgchip').forEach(function (b) {
+      b.classList.toggle('is-active', b.dataset.bg === state.bg);
+    });
+    var dot = $('#bg-otro-dot');
+    if (dot) dot.style.background = ($('#bg-color') && $('#bg-color').value) || '#ffffff';
+  }
+
+  function componer(base, alfa, color) {
+    var w = base.width, h = base.height;
+    var t = document.createElement('canvas');
+    t.width = w; t.height = h;
+    var tc = t.getContext('2d', { willReadFrequently: true });
+    tc.drawImage(base, 0, 0);
+    var d = tc.getImageData(0, 0, w, h);
+    for (var i = 0; i < w * h; i++) d.data[i * 4 + 3] = alfa[i];
+    tc.putImageData(d, 0, 0);
+    var c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = color;
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(t, 0, 0);
+    return c;
+  }
+
+  function pintarResultado() {
+    if (!state.outCanvas) return Promise.resolve();
     var preset = state.preset;
-    encode(canvas, preset.maxKB).then(function (blob) {
+    var canvas = state.outCanvas;
+    if (state.mask && state.bg !== 'original') canvas = componer(state.outCanvas, state.mask, colorBg());
+    return encode(canvas, preset.maxKB).then(function (blob) {
+      if (!blob) return;
       state.outBlob = blob;
-      state.outCanvas = canvas;
-      var url = URL.createObjectURL(blob);
-      $('#out-img').src = url;
+      if (state.outUrl) URL.revokeObjectURL(state.outUrl);
+      state.outUrl = URL.createObjectURL(blob);
+      $('#out-img').src = state.outUrl;
       $('#out-dims').textContent = preset.w + ' × ' + preset.h + ' px · ' + fmtKB(blob.size) + ' KB';
       var a = analyze(canvas, preset);
-      var checks = buildChecks(canvas, blob, preset, a);
+      var checks = buildChecks(canvas, blob, preset, a, state.bg);
       var ul = $('#checks');
       ul.innerHTML = '';
       checks.forEach(function (c) {
@@ -908,16 +981,97 @@ body{
       });
       $('#out-note').innerHTML = 'Medidas de referencia: ' + preset.fuente + '. La oficina que recibe el documento tiene la última palabra.';
       var link = $('#btn-download');
-      link.href = url;
+      link.href = state.outUrl;
       link.download = (state.fileName || 'foto') + '-' + preset.id + '-' + preset.w + 'x' + preset.h + '.jpg';
-      $('#result').hidden = false;
-      uses.n++; saveLocal('fotodoc_uses', uses);
-      updateFree();
-      $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      if (state.receiveRoom && state.conn && state.conn.open) {
-        sendToDesktop(blob);
-      }
     });
+  }
+
+  function pedirFondo() {
+    if (!state.outCanvas) return Promise.resolve();
+    if (state.bg === 'original') {
+      estadoBg('');
+      return pintarResultado();
+    }
+    if (!window.FondoDoc || !window.FondoDoc.disponible()) {
+      state.bg = 'original';
+      marcarBg();
+      estadoBg('Este navegador no puede quitar el fondo, así que la foto queda como la tomaste.', true);
+      $$('#bg-chips .bgchip').forEach(function (b) {
+        if (b.tagName === 'BUTTON') b.disabled = true; else b.style.pointerEvents = 'none';
+      });
+      return pintarResultado();
+    }
+    if (state.mask) return pintarResultado();
+    if (state.bgBusy) return Promise.resolve();
+    state.bgBusy = true;
+    estadoBg('Separando a la persona del fondo…');
+    return window.FondoDoc.recortar(state.outCanvas, function (n, t) {
+      estadoBg('Preparando el recorte… ' + n + ' de ' + t);
+    }).then(function (res) {
+      state.bgBusy = false;
+      if (!res || res.cobertura < 0.06 || res.cobertura > 0.985) {
+        state.mask = null;
+        state.bg = 'original';
+        marcarBg();
+        estadoBg('No reconocimos bien a la persona en esta foto. Tómala de nuevo con la cara y los hombros bien visibles, o deja el fondo original.', true);
+        return pintarResultado();
+      }
+      state.mask = res.alfa;
+      if (state.bg === 'blanco') estadoBg('Fondo blanco puesto. Si tu formulario pide otro color, toca uno.');
+      else estadoBg('');
+      marcarBg();
+      return pintarResultado();
+    }).catch(function () {
+      state.bgBusy = false;
+      state.bg = 'original';
+      marcarBg();
+      estadoBg('No pudimos cambiar el fondo ahora. La foto queda como la tomaste.', true);
+      return pintarResultado();
+    });
+  }
+
+  $$('#bg-chips .bgchip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.bgManual = true;
+      state.bg = b.dataset.bg;
+      marcarBg();
+      if (state.bg === 'otro') {
+        estadoBg('Elige el color que pide tu formulario.');
+        return;
+      }
+      pedirFondo();
+    });
+  });
+  $('#bg-color').addEventListener('input', function () {
+    state.bg = 'otro';
+    state.bgManual = true;
+    marcarBg();
+    pedirFondo();
+  });
+
+  $('#btn-use').addEventListener('click', function () {
+    if (!state.img) return;
+    var uses = loadLocal('fotodoc_uses', { day: '', n: 0 });
+    var today = new Date().toISOString().slice(0, 10);
+    if (uses.day !== today) uses = { day: today, n: 0 };
+    if (uses.n >= 10) {
+      alert('Llegaste a las 10 fotos gratis de hoy. Vuelve mañana o usa el plan Pro cuando esté disponible.');
+      return;
+    }
+    state.mask = null;
+    state.bgBusy = false;
+    state.outCanvas = drawOutput();
+    $('#result').hidden = false;
+    estadoBg('');
+    marcarBg();
+    pintarResultado().then(function () {
+      $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return pedirFondo();
+    }).then(function () {
+      if (state.receiveRoom && state.conn && state.conn.open && state.outBlob) sendToDesktop(state.outBlob);
+    });
+    uses.n++; saveLocal('fotodoc_uses', uses);
+    updateFree();
   });
 
   $('#btn-back').addEventListener('click', function () {
